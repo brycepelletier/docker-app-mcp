@@ -1,0 +1,41 @@
+{
+  "name": "@brycepelletier/docker-app-mcp",
+  "version": "0.1.0",
+  "description": "Bounded Docker operations for ephemeral GitHub Actions runners.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brycepelletier/docker-app-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/brycepelletier/docker-app-mcp/issues"
+  },
+  "homepage": "https://github.com/brycepelletier/docker-app-mcp#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "bin": {
+    "docker-app-mcp": "index.mjs"
+  },
+  "files": [
+    "LICENSE",
+    "index.mjs",
+    "npm-shrinkwrap.json",
+    "runtime/**",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "link": "node --check ./index.mjs && node --check ./runtime/docker.mjs && npm install && npm link",
+    "unlink": "npm uninstall --global @brycepelletier/docker-app-mcp",
+    "test": "node --test",
+    "validate": "node --check ./index.mjs && node --check ./runtime/docker.mjs && npm test && npm pack --dry-run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.15.0",
+    "zod": "^3.22.0"
+  }
+}
